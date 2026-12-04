@@ -3,82 +3,51 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-  <title>Android 4.0.4 (Ice Cream Sandwich) Simulator</title>
-  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <title>Android 4.0.4 Simulator</title>
   <style>
     :root {
       --holo-blue: #33b5e5;
-      --holo-blue-bright: #00ddff;
-      --holo-dark: #000000;
-      --nav-bg: #000000;
-      --screen-width: 360px;
-      --screen-height: 640px;
     }
-
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
       user-select: none;
-      font-family: 'Roboto', sans-serif;
+      -webkit-tap-highlight-color: transparent;
     }
-
     body {
-      background: #1a1c22;
+      font-family: Arial, sans-serif;
+      background: #000;
       display: flex;
       justify-content: center;
       align-items: center;
       height: 100vh;
       overflow: hidden;
-      color: #fff;
     }
-
-    /* Device Frame */
-    #phone-frame {
-      width: calc(var(--screen-width) + 32px);
-      height: calc(var(--screen-height) + 120px);
-      background: #111;
-      border-radius: 40px;
-      padding: 60px 16px 60px 16px;
-      box-shadow: 0 30px 60px rgba(0,0,0,0.8), inset 0 2px 4px rgba(255,255,255,0.1);
-      position: relative;
-    }
-
-    /* Hardware Elements */
-    .earpiece {
-      position: absolute;
-      top: 28px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 60px;
-      height: 4px;
-      background: #222;
-      border-radius: 2px;
-    }
-
-    /* Screen Area */
-    #screen {
-      width: var(--screen-width);
-      height: var(--screen-height);
+    #phone {
+      width: 360px;
+      height: 640px;
       background: #000;
       position: relative;
       overflow: hidden;
       display: flex;
       flex-direction: column;
+      box-shadow: 0 0 50px rgba(0,0,0,1);
     }
 
-    /* Live Wallpaper (Phase Beam style) */
+    /* Phase Beam Wallpaper */
     #wallpaper {
       position: absolute;
       inset: 0;
       background: linear-gradient(135deg, #0e1e38 0%, #1a2a4a 50%, #0e1e38 100%);
       z-index: 1;
     }
-
-    #wallpaper canvas {
-      width: 100%;
-      height: 100%;
-      opacity: 0.6;
+    #wallpaper::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 30% 30%, rgba(51, 181, 229, 0.1) 0%, transparent 40%),
+                  radial-gradient(circle at 70% 70%, rgba(51, 181, 229, 0.1) 0%, transparent 40%);
     }
 
     /* Status Bar */
@@ -88,101 +57,94 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 0 8px;
-      font-size: 13px;
+      padding: 0 10px;
+      font-size: 12px;
       color: var(--holo-blue);
-      z-index: 100;
-    }
-
-    .status-right { display: flex; align-items: center; gap: 4px; }
-
-    /* Home Screen Content */
-    #workspace {
-      flex: 1;
-      position: relative;
       z-index: 10;
-      display: flex;
-      flex-direction: column;
-      padding: 12px;
     }
 
-    /* Google Search Bar */
+    /* Search Bar */
+    #search-container {
+      position: relative;
+      z-index: 5;
+      padding: 10px;
+      margin-top: 5px;
+    }
     #search-bar {
-      width: 100%;
-      height: 44px;
-      border: 1px solid rgba(80, 160, 255, 0.4);
-      background: rgba(8, 24, 52, 0.4);
+      height: 40px;
+      border: 1px solid rgba(255,255,255,0.3);
+      background: rgba(0,0,0,0.2);
       border-radius: 2px;
       display: flex;
       align-items: center;
-      padding: 0 12px;
-      margin-bottom: 20px;
+      padding: 0 10px;
+      justify-content: space-between;
+    }
+    .google-logo {
+      font-size: 18px;
+      color: #fff;
+      font-weight: 300;
+      opacity: 0.9;
+    }
+    .mic-icon {
+      width: 20px;
+      height: 20px;
+      background: url('https://upload.wikimedia.org/wikipedia/commons/thumb/e/e8/Google_Mic_Icon.svg/200px-Google_Mic_Icon.svg.png') no-repeat center;
+      background-size: contain;
     }
 
-    .search-logo { font-size: 18px; font-weight: 300; opacity: 0.9; }
-
-    /* App Grid */
-    #app-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      grid-template-rows: repeat(4, 1fr);
+    /* Icons */
+    #desktop {
       flex: 1;
-      gap: 8px;
+      position: relative;
+      z-index: 5;
+      padding: 20px;
     }
-
     .app-icon {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
+      width: 64px;
+      text-align: center;
       cursor: pointer;
-      padding: 4px;
-      border-radius: 8px;
-      transition: background 0.1s;
+      position: absolute;
     }
-
-    .app-icon:active { background: rgba(51, 181, 229, 0.2); }
-
-    .app-img {
-      width: 52px;
-      height: 52px;
+    .icon-img {
+      width: 56px;
+      height: 56px;
       background-size: contain;
       background-repeat: no-repeat;
       background-position: center;
+      margin: 0 auto;
       filter: drop-shadow(0 2px 4px rgba(0,0,0,0.5));
     }
-
-    .app-label {
+    .icon-label {
       font-size: 11px;
-      margin-top: 6px;
+      color: #fff;
+      margin-top: 4px;
       text-shadow: 1px 1px 2px #000;
       white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      max-width: 100%;
     }
 
     /* Dock */
     #dock {
-      height: 72px;
+      height: 80px;
+      background: rgba(0,0,0,0.4);
       display: flex;
       justify-content: space-around;
       align-items: center;
-      padding-bottom: 10px;
-      position: relative;
+      z-index: 5;
+      border-top: 1px solid rgba(255,255,255,0.1);
     }
-
-    #dock::before {
-      content: '';
-      position: absolute;
-      top: 0; left: 5%; width: 90%; height: 1px;
-      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
-    }
-
-    .drawer-btn {
+    .dock-icon {
       width: 48px;
       height: 48px;
-      border: 2px solid #fff;
+      background-size: contain;
+      background-repeat: no-repeat;
+      background-position: center;
+      cursor: pointer;
+    }
+    .drawer-icon {
+      width: 44px;
+      height: 44px;
+      border: 2.5px solid #fff;
       border-radius: 50%;
       display: grid;
       grid-template-columns: repeat(3, 4px);
@@ -190,20 +152,18 @@
       gap: 3px;
       align-content: center;
       justify-content: center;
-      opacity: 0.9;
     }
     .dot { width: 4px; height: 4px; background: #fff; border-radius: 1px; }
 
-    /* Navigation Bar */
+    /* Nav Bar */
     #nav-bar {
       height: 48px;
-      background: var(--nav-bg);
+      background: #000;
       display: flex;
       justify-content: space-around;
       align-items: center;
-      z-index: 100;
+      z-index: 10;
     }
-
     .nav-btn {
       flex: 1;
       height: 100%;
@@ -212,215 +172,131 @@
       align-items: center;
       cursor: pointer;
     }
-
     .nav-btn:active { background: rgba(255,255,255,0.1); }
-
-    .nav-icon { width: 24px; height: 24px; fill: #ccc; }
+    .nav-svg { width: 24px; height: 24px; fill: #999; }
 
     /* App Windows */
     .app-window {
       position: absolute;
-      top: 0; left: 0; width: 100%; height: calc(100% - 48px);
+      inset: 0;
       background: #000;
-      z-index: 50;
+      z-index: 100;
       display: none;
       flex-direction: column;
-      animation: zoomIn 0.2s ease-out;
     }
-
-    @keyframes zoomIn {
-      from { transform: scale(0.9); opacity: 0; }
-      to { transform: scale(1); opacity: 1; }
-    }
-
     .app-window.active { display: flex; }
-
     .app-header {
       height: 48px;
       background: #000;
       border-bottom: 2px solid var(--holo-blue);
       display: flex;
       align-items: center;
-      padding: 0 12px;
+      padding: 0 15px;
       font-size: 18px;
+      color: #fff;
     }
 
-    .app-content { flex: 1; position: relative; }
-
-    /* Calculator Specific */
-    #calc-display {
-      height: 120px;
-      background: #111;
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-end;
-      align-items: flex-end;
-      padding: 20px;
-      font-size: 48px;
-      border-bottom: 1px solid #333;
-    }
-
-    .calc-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      grid-template-rows: repeat(4, 1fr);
-      flex: 1;
-    }
-
-    .calc-btn {
-      border: 1px solid #222;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      font-size: 24px;
-      background: #1a1a1a;
-      cursor: pointer;
-    }
-
+    /* Calculator */
+    #calc-display { height: 100px; background: #111; color: #fff; text-align: right; font-size: 40px; padding: 20px; }
+    .calc-grid { display: grid; grid-template-columns: repeat(4, 1fr); flex: 1; }
+    .calc-btn { border: 1px solid #222; display: flex; align-items: center; justify-content: center; font-size: 24px; cursor: pointer; color: #fff; }
     .calc-btn:active { background: var(--holo-blue); }
 
-    /* Browser Specific */
-    iframe { border: none; width: 100%; height: 100%; background: #fff; }
-
-    /* Icon mapping */
-    .icon-browser { background-image: url('https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/Google_Chrome_icon_%282011-2014%29.png/200px-Google_Chrome_icon_%282011-2014%29.png'); }
-    .icon-calculator { background-image: url('https://upload.wikimedia.org/wikipedia/commons/thumb/d/d3/Calculator_icon.svg/200px-Calculator_icon.svg.png'); }
-    .icon-gallery { background-image: url('https://upload.wikimedia.org/wikipedia/commons/thumb/b/b3/Android_Gallery_icon.svg/200px-Android_Gallery_icon.svg.png'); }
-    .icon-phone { background-image: url('https://upload.wikimedia.org/wikipedia/commons/thumb/3/30/Android_Phone_Icon.svg/200px-Android_Phone_Icon.svg.png'); }
-    .icon-messaging { background-image: url('https://upload.wikimedia.org/wikipedia/commons/thumb/9/90/Android_Messaging_Icon.svg/200px-Android_Messaging_Icon.svg.png'); }
-    .icon-people { background-image: url('https://upload.wikimedia.org/wikipedia/commons/thumb/d/d6/Android_Contacts_Icon.svg/200px-Android_Contacts_Icon.svg.png'); }
-    .icon-camera { background-image: url('https://upload.wikimedia.org/wikipedia/commons/thumb/e/ef/Android_Camera_Icon.svg/200px-Android_Camera_Icon.svg.png'); }
-    .icon-settings { background-image: url('https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Android_Settings_Icon.svg/200px-Android_Settings_Icon.svg.png'); }
+    /* Iframe Browser */
+    iframe { width: 100%; flex: 1; border: none; background: #fff; }
   </style>
 </head>
 <body>
 
-<div id="phone-frame">
-  <div class="earpiece"></div>
-  <div id="screen">
-    <!-- Status Bar -->
-    <div id="status-bar">
-      <span id="time">9:40</span>
-      <div class="status-right">
-        <span>4G</span>
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M15.67 4H14V2h-4v2H8.33C7.6 4 7 4.6 7 5.33v15.33C7 21.4 7.6 22 8.33 22h7.33c.74 0 1.34-.6 1.34-1.34V5.33C17 4.6 16.4 4 15.67 4z"/></svg>
-      </div>
-    </div>
-
-    <!-- Home Screen -->
-    <div id="wallpaper"><canvas id="phase-beam"></canvas></div>
-    
-    <div id="workspace">
-      <div id="search-bar">
-        <span class="search-logo">Google</span>
-      </div>
-
-      <div id="app-grid">
-        <div class="app-icon" onclick="openApp('browser')">
-          <div class="app-img icon-browser"></div>
-          <span class="app-label">Browser</span>
-        </div>
-        <div class="app-icon" onclick="openApp('calculator')">
-          <div class="app-img icon-calculator"></div>
-          <span class="app-label">Calculator</span>
-        </div>
-        <div class="app-icon" onclick="openApp('people')">
-          <div class="app-img icon-people"></div>
-          <span class="app-label">People</span>
-        </div>
-        <div class="app-icon" onclick="openApp('camera')">
-          <div class="app-img icon-camera"></div>
-          <span class="app-label">Camera</span>
-        </div>
-        <div class="app-icon">
-          <div class="app-img icon-gallery"></div>
-          <span class="app-label">Gallery</span>
-        </div>
-        <div class="app-icon">
-          <div class="app-img icon-settings"></div>
-          <span class="app-label">Settings</span>
-        </div>
-      </div>
-
-      <div id="dock">
-        <div class="app-icon" onclick="openApp('phone')">
-          <div class="app-img icon-phone"></div>
-        </div>
-        <div class="drawer-btn">
-          <div class="dot"></div><div class="dot"></div><div class="dot"></div>
-          <div class="dot"></div><div class="dot"></div><div class="dot"></div>
-        </div>
-        <div class="app-icon">
-          <div class="app-img icon-messaging"></div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Navigation Bar -->
-    <div id="nav-bar">
-      <div class="nav-btn" onclick="goHome()">
-        <svg class="nav-icon" viewBox="0 0 24 24"><path d="M11.67 3.87L9.9 2.1 0 12l9.9 9.9 1.77-1.77L3.54 12z"/></svg>
-      </div>
-      <div class="nav-btn" onclick="goHome()">
-        <svg class="nav-icon" viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
-      </div>
-      <div class="nav-btn">
-        <svg class="nav-icon" viewBox="0 0 24 24"><path d="M21 6H3c-1.1 0-2 .9-2 2v8c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm0 10H3V8h18v8z"/></svg>
-      </div>
-    </div>
-
-    <!-- App Windows -->
-    <div class="app-window" id="app-calculator">
-      <div class="app-header">Calculator</div>
-      <div class="app-content">
-        <div id="calc-display">0</div>
-        <div class="calc-grid">
-          <div class="calc-btn" onclick="calc('7')">7</div><div class="calc-btn" onclick="calc('8')">8</div><div class="calc-btn" onclick="calc('9')">9</div><div class="calc-btn" onclick="calc('/')">÷</div>
-          <div class="calc-btn" onclick="calc('4')">4</div><div class="calc-btn" onclick="calc('5')">5</div><div class="calc-btn" onclick="calc('6')">6</div><div class="calc-btn" onclick="calc('*')">×</div>
-          <div class="calc-btn" onclick="calc('1')">1</div><div class="calc-btn" onclick="calc('2')">2</div><div class="calc-btn" onclick="calc('3')">3</div><div class="calc-btn" onclick="calc('-')">−</div>
-          <div class="calc-btn" onclick="calc('C')">C</div><div class="calc-btn" onclick="calc('0')">0</div><div class="calc-btn" onclick="calc('=')">=</div><div class="calc-btn" onclick="calc('+')">+</div>
-        </div>
-      </div>
-    </div>
-
-    <div class="app-window" id="app-browser">
-      <div class="app-header">Browser</div>
-      <div class="app-content">
-        <iframe src="https://www.google.com/search?igu=1" id="browser-frame"></iframe>
-      </div>
-    </div>
-
-    <div class="app-window" id="app-people">
-      <div class="app-header">People</div>
-      <div class="app-content" style="background:#eee; color:#333; padding:20px;">
-        <h3 style="margin-bottom:10px;">Set up your profile</h3>
-        <p>No contacts yet.</p>
-      </div>
-    </div>
-
-    <div class="app-window" id="app-camera">
-      <div class="app-header">Camera</div>
-      <div class="app-content" style="background:#000; display:flex; justify-content:center; align-items:center;">
-        <div style="width:100px; height:100px; border:2px solid #33b5e5; border-radius:50%; display:flex; justify-content:center; align-items:center;">
-          <div style="width:80px; height:80px; background:#33b5e5; border-radius:50%;"></div>
-        </div>
-      </div>
-    </div>
-
-    <div class="app-window" id="app-phone">
-      <div class="app-header">Phone</div>
-      <div class="app-content" style="background:#111;">
-        <div style="height:60px; border-bottom:1px solid #333; display:flex; align-items:center; padding:0 20px; font-size:24px;">Dial number...</div>
-        <div class="calc-grid" style="height:calc(100% - 60px);">
-          <div class="calc-btn">1</div><div class="calc-btn">2</div><div class="calc-btn">3</div><div class="calc-btn">A</div>
-          <div class="calc-btn">4</div><div class="calc-btn">5</div><div class="calc-btn">6</div><div class="calc-btn">B</div>
-          <div class="calc-btn">7</div><div class="calc-btn">8</div><div class="calc-btn">9</div><div class="calc-btn">C</div>
-          <div class="calc-btn">*</div><div class="calc-btn">0</div><div class="calc-btn">#</div><div class="calc-btn" style="background:#4caf50;">Call</div>
-        </div>
-      </div>
-    </div>
-
+<div id="phone">
+  <div id="status-bar">
+    <span id="time">9:40</span>
+    <span>4G 🔋</span>
   </div>
+
+  <div id="wallpaper"></div>
+
+  <div id="search-container">
+    <div id="search-bar">
+      <span class="google-logo">Google</span>
+      <div class="mic-icon"></div>
+    </div>
+  </div>
+
+  <div id="desktop">
+    <!-- Camera icon as per user image -->
+    <div class="app-icon" style="top: 300px; left: 10px;" onclick="openApp('camera')">
+      <div class="icon-img" style="background-image: url('https://upload.wikimedia.org/wikipedia/commons/thumb/e/ef/Android_Camera_Icon.svg/200px-Android_Camera_Icon.svg.png');"></div>
+      <span class="icon-label">Camera</span>
+    </div>
+
+    <!-- Calc icon added as requested -->
+    <div class="app-icon" style="top: 300px; right: 10px;" onclick="openApp('calculator')">
+      <div class="icon-img" style="background-image: url('https://upload.wikimedia.org/wikipedia/commons/thumb/d/d3/Calculator_icon.svg/200px-Calculator_icon.svg.png');"></div>
+      <span class="icon-label">Calculator</span>
+    </div>
+  </div>
+
+  <div id="dock">
+    <div class="dock-icon" style="background-image: url('https://upload.wikimedia.org/wikipedia/commons/thumb/3/30/Android_Phone_Icon.svg/200px-Android_Phone_Icon.svg.png');" onclick="openApp('phone')"></div>
+    <div class="dock-icon" style="background-image: url('https://upload.wikimedia.org/wikipedia/commons/thumb/d/d6/Android_Contacts_Icon.svg/200px-Android_Contacts_Icon.svg.png');"></div>
+    <div class="drawer-icon">
+      <div class="dot"></div><div class="dot"></div><div class="dot"></div>
+      <div class="dot"></div><div class="dot"></div><div class="dot"></div>
+    </div>
+    <div class="dock-icon" style="background-image: url('https://upload.wikimedia.org/wikipedia/commons/thumb/9/90/Android_Messaging_Icon.svg/200px-Android_Messaging_Icon.svg.png');"></div>
+    <div class="dock-icon" style="background-image: url('https://upload.wikimedia.org/wikipedia/commons/thumb/4/46/Android_Browser_icon_%282011%29.png/200px-Android_Browser_icon_%282011%29.png');" onclick="openApp('browser')"></div>
+  </div>
+
+  <div id="nav-bar">
+    <div class="nav-btn" onclick="goHome()">
+      <svg class="nav-svg" viewBox="0 0 24 24"><path d="M11.67 3.87L9.9 2.1 0 12l9.9 9.9 1.77-1.77L3.54 12z"/></svg>
+    </div>
+    <div class="nav-btn" onclick="goHome()">
+      <svg class="nav-svg" viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+    </div>
+    <div class="nav-btn">
+      <svg class="nav-svg" viewBox="0 0 24 24"><path d="M21 6H3c-1.1 0-2 .9-2 2v8c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm0 10H3V8h18v8z"/></svg>
+    </div>
+  </div>
+
+  <!-- App Windows -->
+  <div class="app-window" id="app-calculator">
+    <div class="app-header">Calculator</div>
+    <div id="calc-display">0</div>
+    <div class="calc-grid">
+      <div class="calc-btn" onclick="calc('7')">7</div><div class="calc-btn" onclick="calc('8')">8</div><div class="calc-btn" onclick="calc('9')">9</div><div class="calc-btn" onclick="calc('/')">/</div>
+      <div class="calc-btn" onclick="calc('4')">4</div><div class="calc-btn" onclick="calc('5')">5</div><div class="calc-btn" onclick="calc('6')">6</div><div class="calc-btn" onclick="calc('*')">*</div>
+      <div class="calc-btn" onclick="calc('1')">1</div><div class="calc-btn" onclick="calc('2')">2</div><div class="calc-btn" onclick="calc('3')">3</div><div class="calc-btn" onclick="calc('-')">-</div>
+      <div class="calc-btn" onclick="calc('0')">0</div><div class="calc-btn" onclick="calc('.')">.</div><div class="calc-btn" onclick="calc('=')">=</div><div class="calc-btn" onclick="calc('+')">+</div>
+    </div>
+  </div>
+
+  <div class="app-window" id="app-browser">
+    <div class="app-header">Browser</div>
+    <iframe src="https://www.google.com/search?igu=1"></iframe>
+  </div>
+
+  <div class="app-window" id="app-camera">
+    <div class="app-header">Camera</div>
+    <div style="flex:1; background:#000; display:flex; justify-content:center; align-items:center;">
+      <div style="width:100px; height:100px; border:4px solid #fff; border-radius:50%;"></div>
+    </div>
+  </div>
+
+  <div class="app-window" id="app-phone">
+    <div class="app-header">Phone</div>
+    <div style="flex:1; background:#111; display:flex; flex-direction:column;">
+      <div style="height:60px; padding:20px; font-size:30px; text-align:right;"></div>
+      <div class="calc-grid">
+        <div class="calc-btn">1</div><div class="calc-btn">2</div><div class="calc-btn">3</div><div class="calc-btn">A</div>
+        <div class="calc-btn">4</div><div class="calc-btn">5</div><div class="calc-btn">6</div><div class="calc-btn">B</div>
+        <div class="calc-btn">7</div><div class="calc-btn">8</div><div class="calc-btn">9</div><div class="calc-btn">C</div>
+        <div class="calc-btn">*</div><div class="calc-btn">0</div><div class="calc-btn">#</div><div class="calc-btn" style="background:#4caf50;">Call</div>
+      </div>
+    </div>
+  </div>
+
 </div>
 
 <script>
@@ -433,76 +309,20 @@
   setInterval(updateTime, 1000);
   updateTime();
 
-  function openApp(id) {
-    document.getElementById('app-' + id).classList.add('active');
-  }
+  function openApp(id) { document.getElementById('app-'+id).classList.add('active'); }
+  function goHome() { document.querySelectorAll('.app-window').forEach(w => w.classList.remove('active')); }
 
-  function goHome() {
-    document.querySelectorAll('.app-window').forEach(win => win.classList.remove('active'));
-  }
-
-  let calcVal = '0';
-  function calc(cmd) {
+  let currentCalc = '0';
+  function calc(val) {
     const disp = document.getElementById('calc-display');
-    if (cmd === 'C') {
-      calcVal = '0';
-    } else if (cmd === '=') {
-      try {
-        calcVal = eval(calcVal.replace('×', '*').replace('÷', '/').replace('−', '-')).toString();
-      } catch (e) {
-        calcVal = 'Error';
-      }
+    if(val === '=') {
+      try { currentCalc = eval(currentCalc).toString(); } catch { currentCalc = 'Error'; }
     } else {
-      if (calcVal === '0' || calcVal === 'Error') calcVal = cmd;
-      else calcVal += cmd;
+      if(currentCalc === '0' || currentCalc === 'Error') currentCalc = val;
+      else currentCalc += val;
     }
-    disp.textContent = calcVal;
+    disp.textContent = currentCalc;
   }
-
-  // Phase Beam Wallpaper Effect
-  const canvas = document.getElementById('phase-beam');
-  const ctx = canvas.getContext('2d');
-  let w, h;
-  const particles = [];
-
-  function initParticles() {
-    w = canvas.width = canvas.parentElement.offsetWidth;
-    h = canvas.height = canvas.parentElement.offsetHeight;
-    for(let i = 0; i < 15; i++) {
-      particles.push({
-        x: Math.random() * w,
-        y: Math.random() * h,
-        vx: (Math.random() - 0.5) * 0.2,
-        vy: (Math.random() - 0.5) * 0.2,
-        size: Math.random() * 80 + 40,
-        color: 'rgba(51, 181, 229, 0.05)'
-      });
-    }
-  }
-
-  function drawParticles() {
-    ctx.clearRect(0, 0, w, h);
-    particles.forEach(p => {
-      p.x += p.vx;
-      p.y += p.vy;
-      if (p.x < -p.size) p.x = w + p.size;
-      if (p.x > w + p.size) p.x = -p.size;
-      if (p.y < -p.size) p.y = h + p.size;
-      if (p.y > h + p.size) p.y = -p.size;
-
-      const grad = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.size);
-      grad.addColorStop(0, p.color);
-      grad.addColorStop(1, 'transparent');
-      ctx.fillStyle = grad;
-      ctx.beginPath();
-      ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-      ctx.fill();
-    });
-    requestAnimationFrame(drawParticles);
-  }
-
-  initParticles();
-  drawParticles();
 </script>
 
 </body>
