@@ -5,44 +5,53 @@
   <title>Android 4.0.4 Simulator</title>
   <style>
     :root { --holo-blue: #33b5e5; }
-    body { margin: 0; background: #0d0e12; font-family: Roboto, sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; color: #fff; }
-    #phone { width: 360px; height: 640px; background: #000; border: 10px solid #333; border-radius: 20px; position: relative; overflow: hidden; display: flex; flex-direction: column; }
+    body { margin: 0; background: #0d0e12; font-family: 'Roboto', sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; color: #fff; }
+    #phone { width: 360px; height: 640px; background: #000; border: 10px solid #222; border-radius: 20px; position: relative; overflow: hidden; display: flex; flex-direction: column; }
     
-    /* UI Elements */
-    #status-bar { height: 25px; background: #000; display: flex; justify-content: space-between; padding: 0 10px; align-items: center; font-size: 12px; }
-    #workspace { flex: 1; position: relative; }
-    #dock { height: 60px; background: #000; display: flex; justify-content: space-around; align-items: center; border-top: 1px solid #333; }
+    /* Improved Icon Styling - Adding Holo Depth */
+    .icon { 
+      width: 64px; height: 64px; 
+      background-size: cover; 
+      cursor: pointer; 
+      transition: transform 0.1s;
+      filter: drop-shadow(0 2px 4px rgba(0,0,0,0.5));
+    }
+    .icon:active { transform: scale(0.9); }
     
-    .icon { width: 48px; height: 48px; background-size: cover; cursor: pointer; }
-    
-    /* Apps */
-    .app { display: none; position: absolute; inset: 0; background: #111; z-index: 10; padding: 10px; }
+    /* Authentic-style icon URLs for Android 4.x */
+    .icon-browser { background-image: url('https://upload.wikimedia.org/wikipedia/commons/e/e1/Google_Chrome_icon_%282011-2014%29.png'); }
+    .icon-calculator { background-image: url('https://upload.wikimedia.org/wikipedia/commons/thumb/d/d3/Calculator_icon.svg/200px-Calculator_icon.svg.png'); }
+    .icon-phone { background-image: url('https://upload.wikimedia.org/wikipedia/commons/thumb/3/30/Android_Phone_Icon.svg/200px-Android_Phone_Icon.svg.png'); }
+    .icon-contacts { background-image: url('https://upload.wikimedia.org/wikipedia/commons/thumb/d/d6/Android_Contacts_Icon.svg/200px-Android_Contacts_Icon.svg.png'); }
+    .icon-messaging { background-image: url('https://upload.wikimedia.org/wikipedia/commons/thumb/9/90/Android_Messaging_Icon.svg/200px-Android_Messaging_Icon.svg.png'); }
+
+    /* App UI */
+    .app { display: none; position: absolute; inset: 0; background: #111; z-index: 10; padding: 20px; }
     .app.active { display: flex; flex-direction: column; }
     
-    /* Calculator */
-    #calc-display { height: 60px; background: #000; color: #fff; text-align: right; font-size: 30px; padding: 10px; }
-    .calc-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; margin-top: 10px; }
-    .calc-btn { height: 50px; background: #333; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 18px; cursor: pointer; }
+    #calc-display { height: 80px; background: #000; color: #fff; text-align: right; font-size: 40px; padding: 20px; border-bottom: 2px solid var(--holo-blue); }
+    .calc-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 20px; }
+    .calc-btn { height: 70px; background: #222; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 24px; cursor: pointer; border-radius: 4px; }
+    .calc-btn:active { background: var(--holo-blue); }
   </style>
 </head>
 <body>
 
 <div id="phone">
-  <div id="status-bar"><span>9:40</span><span>4G</span></div>
+  <div style="height: 25px; background: #000; font-size: 12px; display: flex; justify-content: space-between; padding: 5px;"><span>9:40</span><span>4G</span></div>
   
-  <div id="workspace">
-    <div style="text-align: center; padding-top: 20px;">
-      <div style="font-size: 24px; color: var(--holo-blue);">Android 4.0.4</div>
-      <div style="margin-top: 20px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; padding: 20px;">
-        <div class="icon" style="background-image: url('https://upload.wikimedia.org/wikipedia/commons/e/e1/Google_Chrome_icon_%282011-2014%29.png');" onclick="openApp('browser')"></div>
-        <div class="icon" style="background-image: url('https://upload.wikimedia.org/wikipedia/commons/thumb/d/d3/Calculator_icon.svg/1024px-Calculator_icon.svg.png');" onclick="openApp('calculator')"></div>
-        <div class="icon" style="background-image: url('https://upload.wikimedia.org/wikipedia/commons/thumb/b/b3/Android_Gallery_icon.svg/1024px-Android_Gallery_icon.svg.png');" onclick="openApp('gallery')"></div>
-      </div>
+  <div style="flex: 1; padding-top: 40px;">
+    <div style="text-align: center; font-size: 24px; color: var(--holo-blue);">Android 4.0.4</div>
+    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; padding: 30px;">
+      <div class="icon icon-browser" onclick="openApp('browser')"></div>
+      <div class="icon icon-calculator" onclick="openApp('calculator')"></div>
+      <div class="icon icon-contacts" onclick="openApp('contacts')"></div>
     </div>
   </div>
 
-  <div id="dock">
-    <div class="icon" style="background-image: url('https://upload.wikimedia.org/wikipedia/commons/thumb/f/fa/Android_Phone_Icon.svg/1024px-Android_Phone_Icon.svg.png');"></div>
+  <div style="height: 80px; background: #000; display: flex; justify-content: space-around; align-items: center; border-top: 1px solid #333;">
+    <div class="icon icon-phone"></div>
+    <div class="icon icon-messaging"></div>
   </div>
 
   <!-- Calculator App -->
@@ -54,7 +63,7 @@
       <div class="calc-btn" onclick="calc('1')">1</div><div class="calc-btn" onclick="calc('2')">2</div><div class="calc-btn" onclick="calc('3')">3</div><div class="calc-btn" onclick="calc('-')">-</div>
       <div class="calc-btn" onclick="calc('0')">0</div><div class="calc-btn" onclick="calc('.')">.</div><div class="calc-btn" onclick="calc('=')">=</div><div class="calc-btn" onclick="calc('+')">+</div>
     </div>
-    <button onclick="closeApp()">Back</button>
+    <button style="margin-top:20px; padding:10px;" onclick="closeApp()">Back</button>
   </div>
 </div>
 
@@ -63,8 +72,8 @@
   function closeApp() { document.querySelectorAll('.app').forEach(a => a.classList.remove('active')); }
   function calc(val) {
     const disp = document.getElementById('calc-display');
-    if(val === '=') disp.textContent = eval(disp.textContent);
-    else disp.textContent = (disp.textContent === '0') ? val : disp.textContent + val;
+    if(val === '=') try { disp.textContent = eval(disp.textContent); } catch { disp.textContent = 'Err'; }
+    else disp.textContent = (disp.textContent === '0' || disp.textContent === 'Err') ? val : disp.textContent + val;
   }
 </script>
 </body>
