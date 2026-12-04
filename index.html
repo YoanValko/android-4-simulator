@@ -8,22 +8,25 @@
     body { margin: 0; background: #0d0e12; font-family: 'Roboto', sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; color: #fff; }
     #phone { width: 360px; height: 640px; background: #000; border: 10px solid #222; border-radius: 20px; position: relative; overflow: hidden; display: flex; flex-direction: column; }
     
-    /* Improved Icon Styling - Adding Holo Depth */
+    /* Icon Styling */
     .icon { 
       width: 64px; height: 64px; 
-      background-size: cover; 
+      background-size: contain; 
+      background-repeat: no-repeat;
+      background-position: center;
       cursor: pointer; 
       transition: transform 0.1s;
       filter: drop-shadow(0 2px 4px rgba(0,0,0,0.5));
     }
     .icon:active { transform: scale(0.9); }
     
-    /* Authentic-style icon URLs for Android 4.x */
-    .icon-browser { background-image: url('https://upload.wikimedia.org/wikipedia/commons/e/e1/Google_Chrome_icon_%282011-2014%29.png'); }
+    /* Verified Authentic-style icon URLs for Android 4.x */
+    .icon-browser { background-image: url('https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/Google_Chrome_icon_%282011-2014%29.png/200px-Google_Chrome_icon_%282011-2014%29.png'); }
     .icon-calculator { background-image: url('https://upload.wikimedia.org/wikipedia/commons/thumb/d/d3/Calculator_icon.svg/200px-Calculator_icon.svg.png'); }
     .icon-phone { background-image: url('https://upload.wikimedia.org/wikipedia/commons/thumb/3/30/Android_Phone_Icon.svg/200px-Android_Phone_Icon.svg.png'); }
     .icon-contacts { background-image: url('https://upload.wikimedia.org/wikipedia/commons/thumb/d/d6/Android_Contacts_Icon.svg/200px-Android_Contacts_Icon.svg.png'); }
     .icon-messaging { background-image: url('https://upload.wikimedia.org/wikipedia/commons/thumb/9/90/Android_Messaging_Icon.svg/200px-Android_Messaging_Icon.svg.png'); }
+    .icon-gallery { background-image: url('https://upload.wikimedia.org/wikipedia/commons/thumb/b/b3/Android_Gallery_icon.svg/200px-Android_Gallery_icon.svg.png'); }
 
     /* App UI */
     .app { display: none; position: absolute; inset: 0; background: #111; z-index: 10; padding: 20px; }
@@ -45,7 +48,7 @@
     <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; padding: 30px;">
       <div class="icon icon-browser" onclick="openApp('browser')"></div>
       <div class="icon icon-calculator" onclick="openApp('calculator')"></div>
-      <div class="icon icon-contacts" onclick="openApp('contacts')"></div>
+      <div class="icon icon-gallery" onclick="openApp('gallery')"></div>
     </div>
   </div>
 
